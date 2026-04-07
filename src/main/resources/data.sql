@@ -1,0 +1,1 @@
+INSERT INTO ARTWORK (name, artist) VALUES ('Mona Lisa', 'Da Vinci');
