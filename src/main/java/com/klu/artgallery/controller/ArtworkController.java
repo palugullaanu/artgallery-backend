@@ -2,18 +2,19 @@ package com.klu.artgallery.controller;
 
 import com.klu.artgallery.model.Artwork;
 import com.klu.artgallery.repository.ArtworkRepository;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
-
 import java.util.List;
 
 @RestController
-@RequestMapping("/artworks")
-@CrossOrigin
+@RequestMapping("/api/artworks")
+@CrossOrigin(origins = "http://localhost:3000") // React frontend
 public class ArtworkController {
 
-    @Autowired
-    private ArtworkRepository artworkRepository;
+    private final ArtworkRepository artworkRepository;
+
+    public ArtworkController(ArtworkRepository artworkRepository) {
+        this.artworkRepository = artworkRepository;
+    }
 
     @GetMapping
     public List<Artwork> getAllArtworks() {
@@ -21,7 +22,7 @@ public class ArtworkController {
     }
 
     @GetMapping("/{id}")
-    public Artwork getArtworkById(@PathVariable int id) {
+    public Artwork getArtworkById(@PathVariable Integer id) {
         return artworkRepository.findById(id).orElse(null);
     }
 
@@ -31,13 +32,13 @@ public class ArtworkController {
     }
 
     @PutMapping("/{id}")
-    public Artwork updateArtwork(@PathVariable int id, @RequestBody Artwork artwork) {
+    public Artwork updateArtwork(@PathVariable Integer id, @RequestBody Artwork artwork) {
         artwork.setId(id);
         return artworkRepository.save(artwork);
     }
 
     @DeleteMapping("/{id}")
-    public String deleteArtwork(@PathVariable int id) {
+    public String deleteArtwork(@PathVariable Integer id) {
         artworkRepository.deleteById(id);
         return "Deleted successfully";
     }

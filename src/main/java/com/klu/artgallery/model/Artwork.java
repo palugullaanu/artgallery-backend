@@ -1,38 +1,46 @@
 package com.klu.artgallery.model;
 
-import jakarta.persistence.*;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
 
 @Entity
 public class Artwork {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int id;
+    private Integer id;
 
-    private String name;
-    private String artist;
+    private String title;    // <-- matches SQL column
+    private String artist;   // <-- matches SQL column
 
-    // Getter & Setter
-    public int getId() {
-        return id;
+    // Constructors
+    public Artwork() {}
+    
+    public Artwork(String title, String artist) {
+        this.title = title;
+        this.artist = artist;
     }
 
-    public void setId(int id) {
+    // Getters and Setters
+    public Integer getId() {
+        return id;
+    }
+    public void setId(Integer id) {
         this.id = id;
     }
 
-    public String getName() {
-        return name;
+    public String getTitle() {
+        return title;
     }
-
-    public void setName(String name) {
-        this.name = name;
+    public void setTitle(String title) {
+        this.title = title;
     }
 
     public String getArtist() {
         return artist;
     }
-
     public void setArtist(String artist) {
         this.artist = artist;
     }

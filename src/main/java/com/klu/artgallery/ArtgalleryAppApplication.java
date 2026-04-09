@@ -6,8 +6,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 @SpringBootApplication
 public class ArtgalleryAppApplication {
 
-	public static void main(String[] args) {
-		SpringApplication.run(ArtgalleryAppApplication.class, args);
-	}
-
+    public static void main(String[] args) {
+        SpringApplication.run(ArtgalleryAppApplication.class, args);
+    }
 }
